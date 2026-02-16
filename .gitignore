@@ -1,0 +1,4 @@
+# Model artifacts
+model/
+*.pt
+*.pkl

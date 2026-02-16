@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Do you AGREE? - NLI Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #f4efe6;
+            --bg-alt: #f1e2cc;
+            --ink: #1f1b16;
+            --muted: #6a5f52;
+            --accent: #d97706;
+            --accent-2: #0f766e;
+            --panel: #fff8ee;
+            --panel-strong: #f7e4c9;
+            --shadow: rgba(46, 38, 26, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Space Grotesk", sans-serif;
+            color: var(--ink);
+            background: radial-gradient(1200px 800px at 15% 10%, #fff7eb 0%, var(--bg) 45%, #e9d4b8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 999px;
+            filter: blur(0px);
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        body::before {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle at 30% 30%, rgba(217, 119, 6, 0.35), rgba(217, 119, 6, 0));
+            top: -120px;
+            right: 8%;
+        }
+
+        body::after {
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle at 40% 40%, rgba(15, 118, 110, 0.25), rgba(15, 118, 110, 0));
+            bottom: -140px;
+            left: 6%;
+        }
+
+        .shell {
+            position: relative;
+            z-index: 1;
+            width: min(1100px, 96vw);
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 28px;
+            animation: rise 0.8s ease-out;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel {
+            background: var(--panel);
+            border-radius: 26px;
+            padding: 28px;
+            box-shadow: 18px 18px 40px var(--shadow), -12px -12px 30px rgba(255, 255, 255, 0.7);
+        }
+
+        .panel.inset {
+            background: var(--panel-strong);
+            box-shadow: inset 10px 10px 25px rgba(176, 149, 118, 0.35), inset -10px -10px 22px rgba(255, 255, 255, 0.8);
+        }
+
+        h1 {
+            font-family: "Fraunces", serif;
+            font-size: clamp(32px, 4vw, 44px);
+            margin: 0 0 12px;
+        }
+
+        p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #fffdf8;
+            border: 1px solid rgba(106, 95, 82, 0.2);
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            border: none;
+            border-radius: 18px;
+            padding: 16px;
+            background: #fffdf8;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 15px;
+            min-height: 140px;
+            box-shadow: inset 8px 8px 18px rgba(188, 160, 130, 0.25), inset -8px -8px 18px rgba(255, 255, 255, 0.8);
+            outline: none;
+            color: var(--ink);
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1 1 200px;
+            border: none;
+            border-radius: 18px;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #f4c476, #e58a23);
+            color: #2f1c05;
+            box-shadow: 10px 10px 20px rgba(143, 88, 15, 0.25), -8px -8px 20px rgba(255, 255, 255, 0.7);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button.secondary {
+            background: #fffdf8;
+            color: var(--ink);
+            border: 1px solid rgba(106, 95, 82, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 12px 12px 24px rgba(143, 88, 15, 0.3), -10px -10px 24px rgba(255, 255, 255, 0.8);
+        }
+
+        .result-card {
+            display: grid;
+            gap: 16px;
+        }
+
+        .result-box {
+            border-radius: 18px;
+            padding: 16px;
+            background: #fffdf8;
+            box-shadow: inset 8px 8px 18px rgba(188, 160, 130, 0.25), inset -8px -8px 18px rgba(255, 255, 255, 0.8);
+        }
+
+        .result-title {
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 0 0 8px;
+        }
+
+        .result-value {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .score-grid {
+            display: grid;
+            gap: 8px;
+        }
+
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .footer-note {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .status {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 980px) {
+            .shell {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <div class="panel">
+            <h1>Do you AGREE?</h1>
+            <p>Compare a premise and hypothesis using a custom Sentence-BERT model trained from scratch.</p>
+            <div class="tag-row">
+                <span class="tag">Custom BERT Encoder</span>
+                <span class="tag">SoftmaxLoss</span>
+                <span class="tag">SNLI + MNLI</span>
+            </div>
+            <label for="premise">Premise</label>
+            <textarea id="premise" placeholder="A man is playing a guitar on stage."></textarea>
+            <label for="hypothesis">Hypothesis</label>
+            <textarea id="hypothesis" placeholder="The man is performing music."></textarea>
+            <div class="actions">
+                <button id="analyze">Analyze NLI</button>
+                <button id="clear" class="secondary">Clear</button>
+            </div>
+            <div class="status" id="status">{% if model_ready %}Model loaded.{% else %}Model not loaded. Train A4.ipynb first.{% endif %}</div>
+        </div>
+        <div class="panel inset">
+            <div class="result-card">
+                <div class="result-box">
+                    <p class="result-title">Predicted Label</p>
+                    <p class="result-value" id="label">Awaiting input</p>
+                </div>
+                <div class="result-box">
+                    <p class="result-title">Confidence</p>
+                    <div class="score-grid" id="scores">
+                        <div class="score-item"><span>entailment</span><span>-</span></div>
+                        <div class="score-item"><span>neutral</span><span>-</span></div>
+                        <div class="score-item"><span>contradiction</span><span>-</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-note">Output is based on cosine-friendly embeddings and a softmax classifier.</div>
+        </div>
+    </div>
+
+    <script>
+        const analyzeBtn = document.getElementById("analyze");
+        const clearBtn = document.getElementById("clear");
+        const labelEl = document.getElementById("label");
+        const scoresEl = document.getElementById("scores");
+        const statusEl = document.getElementById("status");
+
+        function renderScores(scores) {
+            scoresEl.innerHTML = "";
+            Object.entries(scores).forEach(([key, value]) => {
+                const row = document.createElement("div");
+                row.className = "score-item";
+                row.innerHTML = `<span>${key}</span><span>${value}</span>`;
+                scoresEl.appendChild(row);
+            });
+        }
+
+        analyzeBtn.addEventListener("click", async () => {
+            const premise = document.getElementById("premise").value.trim();
+            const hypothesis = document.getElementById("hypothesis").value.trim();
+
+            if (!premise || !hypothesis) {
+                statusEl.textContent = "Please provide both premise and hypothesis.";
+                return;
+            }
+
+            statusEl.textContent = "Running inference...";
+            labelEl.textContent = "Processing";
+
+            try {
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ premise, hypothesis })
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    statusEl.textContent = data.error || "Prediction failed.";
+                    labelEl.textContent = "Error";
+                    return;
+                }
+
+                labelEl.textContent = data.label;
+                renderScores(data.scores);
+                statusEl.textContent = "Done.";
+            } catch (err) {
+                statusEl.textContent = "Network error. Try again.";
+                labelEl.textContent = "Error";
+            }
+        });
+
+        clearBtn.addEventListener("click", () => {
+            document.getElementById("premise").value = "";
+            document.getElementById("hypothesis").value = "";
+            labelEl.textContent = "Awaiting input";
+            scoresEl.innerHTML = `
+                <div class="score-item"><span>entailment</span><span>-</span></div>
+                <div class="score-item"><span>neutral</span><span>-</span></div>
+                <div class="score-item"><span>contradiction</span><span>-</span></div>
+            `;
+            statusEl.textContent = "Ready.";
+        });
+    </script>
+</body>
+</html>
