@@ -1,4 +1,5 @@
 # A4: Do you AGREE? - BERT from Scratch + Sentence-BERT NLI
+![Recognizing Textual Entailment](https://drive.google.com/uc?export=view&id=13qL12xhGZGipOf0e5_ctNq0SZ3MpdB5w)
 
 ## Overview
 This assignment implements a small BERT-style encoder trained from scratch using MLM + NSP, then adapts it into a Sentence-BERT style siamese network for Natural Language Inference (NLI). A simple Flask web app demonstrates text similarity for premise-hypothesis pairs.
